@@ -11,7 +11,7 @@ const materiaisDetalhes = {
     categoria: "Plástico",
     reciclavel: true,
     confuso: false,
-    imagem: "https://images.unsplash.com/photo-1611284446314-60a58ac0deb9?w=600",
+    imagem: "/img/garrafa-educacao.jpg",
     motivo: "O PET (Polietileno Tereftalato) é um plástico termoplástico que pode ser reciclado múltiplas vezes. É um dos materiais mais reciclados no mundo.",
     exemplos: [
       "Garrafas de refrigerante",
@@ -26,7 +26,7 @@ const materiaisDetalhes = {
     categoria: "Papel",
     reciclavel: true,
     confuso: false,
-    imagem: "https://images.unsplash.com/photo-1508873696983-2dfd5898f08b?w=600",
+    imagem: "/img/papelao-educacao.jpg",
     motivo: "O papelão é feito de fibras de celulose que podem ser reaproveitadas para fabricação de novos produtos de papel.",
     exemplos: [
       "Caixas de produtos eletrônicos",
@@ -41,7 +41,7 @@ const materiaisDetalhes = {
     categoria: "Rejeito",
     reciclavel: false,
     confuso: true,
-    imagem: "https://images.unsplash.com/photo-1599490659213-e2b9527bd087?w=600",
+    imagem: "/img/salgadinho-educacao.jpg",
     motivo: "Essas embalagens são feitas de múltiplas camadas de plástico metalizado (alumínio + plástico filme). Essa mistura não pode ser separada nos processos convencionais de reciclagem.",
     exemplos: [
       "Pacotes de salgadinhos",
@@ -56,7 +56,7 @@ const materiaisDetalhes = {
     categoria: "Metal",
     reciclavel: true,
     confuso: false,
-    imagem: "https://images.unsplash.com/photo-1610557892470-55d9e80c0bce?w=600",
+    imagem: "/img/lata-educacao.jpg",
     motivo: "O alumínio é 100% reciclável e pode ser reciclado infinitas vezes sem perder suas propriedades. A reciclagem economiza 95% da energia necessária para produzir alumínio novo.",
     exemplos: [
       "Latas de refrigerante",
@@ -71,7 +71,7 @@ const materiaisDetalhes = {
     categoria: "Vidro",
     reciclavel: true,
     confuso: false,
-    imagem: "https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=600",
+    imagem: "/img/garrafavidro-educacao.jpg",
     motivo: "O vidro é 100% reciclável e pode ser reciclado infinitas vezes sem perder qualidade ou pureza.",
     exemplos: [
       "Garrafas de bebidas",
@@ -86,7 +86,7 @@ const materiaisDetalhes = {
     categoria: "Rejeito",
     reciclavel: false,
     confuso: true,
-    imagem: "https://images.unsplash.com/photo-1534353436294-0dbd4bdac845?w=600",
+    imagem: "/img/copo-educacao.jpg",
     motivo: "Esses copos têm um revestimento plástico interno que impede que o papel seja processado normalmente nas fábricas de reciclagem. A separação das camadas é inviável economicamente.",
     exemplos: [
       "Copos de café descartáveis",
@@ -101,7 +101,7 @@ const materiaisDetalhes = {
     categoria: "Papel",
     reciclavel: false,
     confuso: true,
-    imagem: "https://images.unsplash.com/photo-1605600659908-0ef719419d41?w=600",
+    imagem: "/img/papelaomolh-educacao.jpg",
     motivo: "A água danifica irreversivelmente as fibras de celulose do papel, tornando impossível sua reciclagem. O papelão molhado perde toda sua resistência estrutural.",
     exemplos: [
       "Caixas de pizza com restos de óleo",
@@ -116,7 +116,7 @@ const materiaisDetalhes = {
     categoria: "Plástico",
     reciclavel: true,
     confuso: false,
-    imagem: "https://images.unsplash.com/photo-1607968565043-36af90dde238?w=600",
+    imagem: "/img/sacolaplastica-educacao.jpg",
     motivo: "Sacolas plásticas são feitas de polietileno, um material reciclável. Porém, nem todas cooperativas aceitam devido ao baixo valor comercial.",
     exemplos: [
       "Sacolas de supermercado",
@@ -131,7 +131,7 @@ const materiaisDetalhes = {
     categoria: "Metal",
     reciclavel: true,
     confuso: false,
-    imagem: "https://images.unsplash.com/photo-1550009158-9ebf69173e03?w=600",
+    imagem: "/img/eletronico-edu.jpg",
     motivo: "Equipamentos eletrônicos contêm metais preciosos e substâncias tóxicas. Requerem descarte especializado para extração segura dos materiais.",
     exemplos: [
       "Celulares antigos",
@@ -146,7 +146,7 @@ const materiaisDetalhes = {
     categoria: "Rejeito",
     reciclavel: false,
     confuso: true,
-    imagem: "https://images.unsplash.com/photo-1572981781188-7e3d86c5de2a?w=600",
+    imagem: "/img/isopor-edu.jpg",
     motivo: "Apesar de tecnicamente reciclável, o isopor possui baixíssima densidade (98% de ar), tornando sua reciclagem economicamente inviável. Poucas cooperativas aceitam.",
     exemplos: [
       "Embalagens de eletrônicos",

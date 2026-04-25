@@ -1,16 +1,9 @@
 import {
-  ArrowRight,
-  BarChart3,
-  CheckCircle,
   Download,
   Factory,
   FileText,
-  Leaf,
-  MapPin,
   Package,
-  Recycle,
   ShieldCheck,
-  TrendingUp,
   Truck,
 } from "lucide-react";
 import {
@@ -18,9 +11,6 @@ import {
   BarChart,
   CartesianGrid,
   Cell,
-  Legend,
-  Pie,
-  PieChart,
   ResponsiveContainer,
   Tooltip,
   XAxis,
@@ -39,52 +29,31 @@ const materiaisPorTipo = [
   { tipo: "Eletronicos", quantidade: 480, percentual: 9, cor: "#ef4444" },
 ];
 
-const origensResiduos = [
-  { origem: "Empresas", volume: 3260, lotes: 18, cor: "#3b82f6" },
-  { origem: "Cooperativas", volume: 1880, lotes: 11, cor: "#f59e0b" },
-];
-
-const negociacoesAtivas = [
+const matchesSugeridos = [
   {
-    id: "NEG-2048",
+    id: 1,
     empresa: "TechCorp Industries",
-    material: "Plastico PET",
-    quantidade: "150 kg",
-    localizacao: "Pituba, Salvador",
-    cooperativa: "CoopRecicla Salvador",
-    status: "Rota gerada",
-    rastreabilidade: "92%",
+    residuo: { tipo: "Plástico PET", quantidade: "150 L" },
+    recicladora: "Recicla SSA",
+    cooperativaRota: "CoopRecicla Salvador",
+    score: 95,
   },
   {
-    id: "NEG-2049",
+    id: 2,
     empresa: "EcoFood Ltda",
-    material: "Papelao",
-    quantidade: "320 kg",
-    localizacao: "Centro, Salvador",
-    cooperativa: "EcoBahia Cooperativa",
-    status: "Coleta confirmada",
-    rastreabilidade: "88%",
+    residuo: { tipo: "Papelão", quantidade: "320 L" },
+    recicladora: "Circular Recicladora",
+    cooperativaRota: "EcoBahia Cooperativa",
+    score: 88,
   },
   {
-    id: "NEG-2050",
+    id: 3,
     empresa: "SmartOffice",
-    material: "Eletronicos",
-    quantidade: "85 kg",
-    localizacao: "Iguatemi, Salvador",
-    cooperativa: "TechRecycle SSA",
-    status: "Validar recebimento",
-    rastreabilidade: "96%",
+    residuo: { tipo: "Eletrônicos", quantidade: "85 L" },
+    recicladora: "TechCycle Bahia",
+    cooperativaRota: "TechRecycle SSA",
+    score: 82,
   },
-];
-
-const fluxoSistema = [
-  "Empresa publica residuo",
-  "Recicladora negocia",
-  "Sistema gera rota",
-  "Cooperativa executa coleta",
-  "Recicladora valida recebimento",
-  "Sistema registra rastreabilidade",
-  "Relatorio consolidado gerado",
 ];
 
 export default function DashboardRecicladora({ onNavigate }: DashboardRecicladoraProps) {
@@ -163,11 +132,11 @@ export default function DashboardRecicladora({ onNavigate }: DashboardReciclador
           </div>
         </div>
 
-        <div className="mb-8 grid grid-cols-1 gap-6 lg:grid-cols-3">
-          <div className="rounded-xl border border-gray-100 bg-white p-6 shadow-sm lg:col-span-2">
+        <div className="mb-8">
+          <div className="rounded-xl border border-gray-100 bg-white p-6 shadow-sm">
             <div className="mb-6 flex items-center justify-between">
               <h2 className="text-xl">Materiais por tipo</h2>
-              <span className="text-sm text-gray-500">kg processados</span>
+              <span className="text-sm text-gray-500">L processados</span>
             </div>
             <ResponsiveContainer width="100%" height={300}>
               <BarChart data={materiaisPorTipo}>
@@ -175,47 +144,13 @@ export default function DashboardRecicladora({ onNavigate }: DashboardReciclador
                 <XAxis dataKey="tipo" />
                 <YAxis />
                 <Tooltip />
-                <Bar dataKey="quantidade" name="Quantidade (kg)" radius={[8, 8, 0, 0]}>
+                <Bar dataKey="quantidade" name="Quantidade (L)" radius={[8, 8, 0, 0]}>
                   {materiaisPorTipo.map((entry) => (
                     <Cell key={entry.tipo} fill={entry.cor} />
                   ))}
                 </Bar>
               </BarChart>
             </ResponsiveContainer>
-          </div>
-
-          <div className="rounded-xl border border-gray-100 bg-white p-6 shadow-sm">
-            <h2 className="mb-6 text-xl">Origem dos residuos</h2>
-            <ResponsiveContainer width="100%" height={220}>
-              <PieChart>
-                <Pie
-                  data={origensResiduos}
-                  dataKey="volume"
-                  nameKey="origem"
-                  cx="50%"
-                  cy="50%"
-                  innerRadius={55}
-                  outerRadius={85}
-                  paddingAngle={4}
-                >
-                  {origensResiduos.map((entry) => (
-                    <Cell key={entry.origem} fill={entry.cor} />
-                  ))}
-                </Pie>
-                <Tooltip />
-              </PieChart>
-            </ResponsiveContainer>
-            <div className="space-y-3">
-              {origensResiduos.map((origem) => (
-                <div key={origem.origem} className="flex items-center justify-between rounded-lg bg-gray-50 p-3">
-                  <div className="flex items-center gap-2">
-                    <span className="h-3 w-3 rounded-full" style={{ backgroundColor: origem.cor }} />
-                    <span className="text-sm text-gray-700">{origem.origem}</span>
-                  </div>
-                  <span className="text-sm font-medium">{origem.volume.toLocaleString("pt-BR")} kg</span>
-                </div>
-              ))}
-            </div>
           </div>
         </div>
 
@@ -264,37 +199,37 @@ export default function DashboardRecicladora({ onNavigate }: DashboardReciclador
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
           <div className="rounded-xl border border-gray-100 bg-white shadow-sm lg:col-span-2">
             <div className="border-b border-gray-100 p-6">
-              <h2 className="text-xl">Negociacoes e recebimentos</h2>
+              <h2 className="text-xl">Matching com empresas</h2>
             </div>
             <div className="divide-y divide-gray-100">
-              {negociacoesAtivas.map((negociacao) => (
-                <div key={negociacao.id} className="p-6 hover:bg-gray-50">
+              {matchesSugeridos.map((match) => (
+                <div key={match.id} className="p-6 hover:bg-gray-50">
                   <div className="mb-4 flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
                     <div>
                       <div className="mb-2 flex flex-wrap items-center gap-3">
-                        <h3 className="font-medium">{negociacao.empresa}</h3>
+                        <h3 className="font-medium">{match.empresa}</h3>
                         <span className="rounded-full bg-green-100 px-3 py-1 text-xs text-green-700">
-                          {negociacao.status}
+                          {match.score}% Match
                         </span>
                       </div>
                       <div className="flex flex-wrap items-center gap-4 text-sm text-gray-600">
                         <span className="flex items-center gap-1">
                           <Package className="h-4 w-4" />
-                          {negociacao.material} - {negociacao.quantidade}
+                          {match.residuo.tipo} - {match.residuo.quantidade}
                         </span>
                         <span className="flex items-center gap-1">
-                          <MapPin className="h-4 w-4" />
-                          {negociacao.localizacao}
+                          <Factory className="h-4 w-4" />
+                          {match.recicladora}
                         </span>
                         <span className="flex items-center gap-1">
                           <Truck className="h-4 w-4" />
-                          {negociacao.cooperativa}
+                          {match.cooperativaRota}
                         </span>
                       </div>
                     </div>
                     <div className="text-left lg:text-right">
-                      <div className="text-xs text-gray-500">Rastreabilidade</div>
-                      <div className="text-lg font-medium text-green-700">{negociacao.rastreabilidade}</div>
+                      <div className="text-xs text-gray-500">Match</div>
+                      <div className="text-lg font-medium text-green-700">{match.score}%</div>
                     </div>
                   </div>
                   <div className="flex flex-col gap-3 sm:flex-row">
@@ -304,7 +239,7 @@ export default function DashboardRecicladora({ onNavigate }: DashboardReciclador
                     >
                       Negociar
                     </button>
-                    <button className="flex-1 rounded-lg bg-[--eco-green] px-4 py-2 text-sm text-white transition-colors hover:bg-emerald-700">
+                    <button className="flex-1 rounded-lg bg-emerald-600 px-4 py-2 text-sm text-white transition-colors hover:bg-emerald-700">
                       Validar recebimento
                     </button>
                   </div>
@@ -354,43 +289,6 @@ export default function DashboardRecicladora({ onNavigate }: DashboardReciclador
               </div>
             </div>
 
-            <div className="rounded-xl bg-gradient-to-br from-emerald-600 via-emerald-700 to-green-800 p-6 text-white">
-              <div className="mb-5 flex items-center justify-between">
-                <h2 className="text-xl">Fluxo atualizado</h2>
-                <Recycle className="h-6 w-6" />
-              </div>
-              <div className="space-y-3">
-                {fluxoSistema.map((etapa, index) => (
-                  <div key={etapa} className="flex items-center gap-3">
-                    <div className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-white/20 text-xs">
-                      {index + 1}
-                    </div>
-                    <span className="text-sm text-white/90">{etapa}</span>
-                    {index < fluxoSistema.length - 1 && <ArrowRight className="ml-auto h-4 w-4 text-white/50" />}
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="rounded-xl border border-gray-100 bg-white p-6 shadow-sm">
-              <div className="mb-4 flex items-center gap-2">
-                <Leaf className="h-5 w-5 text-[--eco-green]" />
-                <h3 className="font-medium">Governanca para mercado</h3>
-              </div>
-              <p className="mb-4 text-sm text-gray-600">
-                A recicladora comprova origem, validacao e destino dos residuos para gerar valor ambiental e comercial.
-              </p>
-              <div className="grid grid-cols-2 gap-3 text-sm">
-                <div className="rounded-lg bg-green-50 p-3 text-green-700">
-                  <CheckCircle className="mb-2 h-4 w-4" />
-                  Cadeia auditavel
-                </div>
-                <div className="rounded-lg bg-blue-50 p-3 text-blue-700">
-                  <BarChart3 className="mb-2 h-4 w-4" />
-                  Dados ESG
-                </div>
-              </div>
-            </div>
           </div>
         </div>
       </div>

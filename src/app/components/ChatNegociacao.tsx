@@ -94,14 +94,14 @@ export default function ChatNegociacao({ onNavigate }: ChatNegociacaoProps) {
               <div className="flex gap-2 flex-shrink-0">
                 <div className="w-20 h-20 rounded-lg overflow-hidden border-2 border-green-200">
                   <img
-                    src="https://images.unsplash.com/photo-1594843302824-9ab51238f2d7?w=300"
+                    src="/img/papelao-material.jpg"
                     alt="Papelão 1"
                     className="w-full h-full object-cover"
                   />
                 </div>
                 <div className="w-20 h-20 rounded-lg overflow-hidden border-2 border-green-200">
                   <img
-                    src="https://images.unsplash.com/photo-1581579438747-6d61f0c3c17b?w=300"
+                    src="/img/papelao-educacao.jpg"
                     alt="Papelão 2"
                     className="w-full h-full object-cover"
                   />

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Plus, Package, TrendingUp, Leaf, MapPin, Calendar, Search, Filter, Eye, Image, CheckSquare, X, FileText, Download, Factory, ArrowRight } from "lucide-react";
+import { Plus, Package, TrendingUp, Leaf, MapPin, Calendar, Search, Filter, Eye, Image, CheckSquare, X, FileText, Download } from "lucide-react";
 
 interface DashboardEmpresaProps {
   onNavigate: (page: string) => void;
@@ -9,59 +9,59 @@ const residuosCadastrados = [
   {
     id: 1,
     tipo: "Plástico PET",
-    quantidade: "150 kg",
+    quantidade: "150 L",
     status: "Aguardando coleta",
     data: "2026-04-18",
     recicladora: "Recicla SSA",
     cooperativa: "CoopRecicla Salvador",
     distancia: "3.2 km",
     fotos: [
-      "https://images.unsplash.com/photo-1611284446314-60a58ac0deb9?w=300",
-      "https://images.unsplash.com/photo-1607968565043-36af90dde238?w=300"
+      "/img/garrafa-material.jpg",
+      "/img/sacolaplastica-material.jpg"
     ]
   },
   {
     id: 2,
     tipo: "Papelão",
-    quantidade: "320 kg",
+    quantidade: "320 L",
     status: "Coletado",
     data: "2026-04-15",
     recicladora: "Circular Recicladora",
     cooperativa: "EcoBahia Cooperativa",
     distancia: "2.5 km",
     fotos: [
-      "https://images.unsplash.com/photo-1594843302824-9ab51238f2d7?w=300",
-      "https://images.unsplash.com/photo-1581579438747-6d61f0c3c17b?w=300",
-      "https://images.unsplash.com/photo-1605600659908-0ef719419d41?w=300"
+      "/img/papelao-material.jpg",
+      "/img/papelaomol-material.jpg",
+      "/img/papelao-educacao.jpg"
     ]
   },
   {
     id: 3,
     tipo: "Eletrônicos",
-    quantidade: "85 kg",
+    quantidade: "85 L",
     status: "Em análise",
     data: "2026-04-17",
     recicladora: "TechCycle Bahia",
     cooperativa: "TechRecycle SSA",
     distancia: "5.1 km",
     fotos: [
-      "https://images.unsplash.com/photo-1550009158-9ebf69173e03?w=300",
-      "https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04?w=300"
+      "/img/eletronico-material.jpg",
+      "/img/eletronico-edu.jpg"
     ]
   },
   {
     id: 4,
     tipo: "Metal",
-    quantidade: "210 kg",
+    quantidade: "210 L",
     status: "Aguardando coleta",
     data: "2026-04-19",
     recicladora: "MetalVerde Processamento",
     cooperativa: "MetalVerde Bahia",
     distancia: "4.2 km",
     fotos: [
-      "https://images.unsplash.com/photo-1610557892470-55d9e80c0bce?w=300",
-      "https://images.unsplash.com/photo-1583314965950-cd54a8b6db15?w=300",
-      "https://images.unsplash.com/photo-1593113598332-cd288d649433?w=300"
+      "/img/lata-material.jpg",
+      "/img/lata-educacao.jpg",
+      "/img/pexels-magda-ehlers-pexels-3636512.jpg"
     ]
   },
 ];
@@ -72,15 +72,6 @@ const recicladorasSugeridas = [
   { nome: "TechCycle Bahia", tipos: ["Eletrônicos"], distancia: "9.4 km", score: 96, demandas: 9 },
 ];
 
-const fluxoAtualizado = [
-  "Empresa publica resíduo",
-  "Recicladora negocia",
-  "Sistema gera rota",
-  "Cooperativa executa coleta",
-  "Recicladora valida recebimento",
-  "Sistema registra rastreabilidade",
-  "Relatório consolidado gerado",
-];
 
 export default function DashboardEmpresa({ onNavigate }: DashboardEmpresaProps) {
   const [showModal, setShowModal] = useState(false);
@@ -106,18 +97,9 @@ export default function DashboardEmpresa({ onNavigate }: DashboardEmpresaProps) 
   return (
     <div className="min-h-screen bg-gray-50">
       <div className="container py-8">
-        <div className="mb-8 flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
-          <div>
-            <h1 className="text-3xl mb-2">Dashboard Empresa</h1>
-            <p className="text-gray-600">Publique resíduos, acompanhe negociações com recicladoras e gere rastreabilidade ESG</p>
-          </div>
-          <button
-            onClick={handleExportarRelatorio}
-            className="flex items-center justify-center gap-2 rounded-lg bg-[--eco-blue] px-5 py-3 text-white transition-colors hover:bg-blue-700"
-          >
-            <Download className="w-5 h-5" />
-            Exportar relatório consolidado
-          </button>
+        <div className="mb-8">
+          <h1 className="text-3xl mb-2">Dashboard Empresa</h1>
+          <p className="text-gray-600">Publique resíduos, acompanhe negociações com recicladoras e gere rastreabilidade ESG</p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
@@ -128,7 +110,7 @@ export default function DashboardEmpresa({ onNavigate }: DashboardEmpresaProps) 
               </div>
               <span className="text-xs text-gray-500">Este mês</span>
             </div>
-            <div className="text-2xl mb-1">765 kg</div>
+            <div className="text-2xl mb-1">765 L</div>
             <div className="text-sm text-gray-600">Total reciclado</div>
           </div>
 
@@ -197,7 +179,7 @@ export default function DashboardEmpresa({ onNavigate }: DashboardEmpresaProps) 
                     event.stopPropagation();
                     handleExportarRelatorio();
                   }}
-                  className="flex items-center justify-center gap-2 px-4 py-2 bg-[--eco-blue] text-white rounded-lg"
+                  className="flex items-center justify-center gap-2 px-4 py-2 bg-emerald-500 hover:bg-emerald-600 text-white rounded-lg shadow-sm"
                 >
                   <Download className="w-4 h-4" />
                   <span className="text-sm font-medium">Exportar relatório consolidado</span>
@@ -207,25 +189,6 @@ export default function DashboardEmpresa({ onNavigate }: DashboardEmpresaProps) 
           </div>
         </div>
 
-        <div className="mb-8 rounded-xl border border-gray-100 bg-white p-6 shadow-sm">
-          <div className="mb-5 flex items-center gap-3">
-            <Factory className="h-6 w-6 text-[--eco-green]" />
-            <h2 className="text-xl">Fluxo atualizado do sistema</h2>
-          </div>
-          <div className="grid grid-cols-1 gap-3 md:grid-cols-7">
-            {fluxoAtualizado.map((etapa, index) => (
-              <div key={etapa} className="flex items-center gap-3 md:block">
-                <div className="rounded-lg border border-gray-200 bg-gray-50 p-3 md:min-h-[112px]">
-                  <div className="mb-2 flex h-8 w-8 items-center justify-center rounded-full bg-[--eco-blue] text-sm text-white">
-                    {index + 1}
-                  </div>
-                  <p className="text-sm text-gray-700">{etapa}</p>
-                </div>
-                {index < fluxoAtualizado.length - 1 && <ArrowRight className="h-4 w-4 flex-shrink-0 text-gray-400 md:hidden" />}
-              </div>
-            ))}
-          </div>
-        </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div className="lg:col-span-2">
@@ -371,7 +334,7 @@ export default function DashboardEmpresa({ onNavigate }: DashboardEmpresaProps) 
                 </div>
 
                 <div>
-                  <label className="block text-sm mb-2">Quantidade (kg)</label>
+                  <label className="block text-sm mb-2">Quantidade (Litros)</label>
                   <input
                     type="number"
                     value={formData.quantidade}
@@ -422,7 +385,7 @@ export default function DashboardEmpresa({ onNavigate }: DashboardEmpresaProps) 
                         })}
                         className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
                           formData.condicoes[item.key as keyof typeof formData.condicoes]
-                            ? 'bg-[--eco-green]'
+                            ? 'bg-green-500'
                             : 'bg-gray-300'
                         }`}
                       >

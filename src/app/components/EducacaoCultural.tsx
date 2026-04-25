@@ -11,7 +11,7 @@ const materiais = [
     nome: "Garrafa PET",
     categoria: "Plástico",
     reciclavel: true,
-    imagem: "https://images.unsplash.com/photo-1611284446314-60a58ac0deb9?w=300",
+    imagem: "/img/garrafa-material.jpg",
     resumo: "Plástico reciclável amplamente aceito",
     confuso: false
   },
@@ -20,7 +20,7 @@ const materiais = [
     nome: "Caixa de Papelão",
     categoria: "Papel",
     reciclavel: true,
-    imagem: "https://images.unsplash.com/photo-1508873696983-2dfd5898f08b?w=300",
+    imagem: "/img/papelao-material.jpg",
     resumo: "Papel reciclável quando limpo e seco",
     confuso: false
   },
@@ -29,7 +29,7 @@ const materiais = [
     nome: "Embalagem de Salgadinho",
     categoria: "Rejeito",
     reciclavel: false,
-    imagem: "https://images.unsplash.com/photo-1599490659213-e2b9527bd087?w=300",
+    imagem: "/img/salgadinho-material.jpg",
     resumo: "Material misto não é reciclável",
     confuso: true
   },
@@ -38,7 +38,7 @@ const materiais = [
     nome: "Lata de Alumínio",
     categoria: "Metal",
     reciclavel: true,
-    imagem: "https://images.unsplash.com/photo-1610557892470-55d9e80c0bce?w=300",
+    imagem: "/img/lata-material.jpg",
     resumo: "Metal 100% reciclável",
     confuso: false
   },
@@ -47,7 +47,7 @@ const materiais = [
     nome: "Garrafa de Vidro",
     categoria: "Vidro",
     reciclavel: true,
-    imagem: "https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=300",
+    imagem: "/img/garrafavidro-material.jpg",
     resumo: "Vidro totalmente reciclável",
     confuso: false
   },
@@ -56,7 +56,7 @@ const materiais = [
     nome: "Copo de Papel Plastificado",
     categoria: "Rejeito",
     reciclavel: false,
-    imagem: "https://images.unsplash.com/photo-1534353436294-0dbd4bdac845?w=300",
+    imagem: "/img/copo-material.jpg",
     resumo: "Revestimento plástico impede reciclagem",
     confuso: true
   },
@@ -65,7 +65,7 @@ const materiais = [
     nome: "Papelão Molhado",
     categoria: "Papel",
     reciclavel: false,
-    imagem: "https://images.unsplash.com/photo-1605600659908-0ef719419d41?w=300",
+    imagem: "/img/papelaomol-material.jpg",
     resumo: "Umidade danifica as fibras do papel",
     confuso: true
   },
@@ -74,7 +74,7 @@ const materiais = [
     nome: "Sacola Plástica",
     categoria: "Plástico",
     reciclavel: true,
-    imagem: "https://images.unsplash.com/photo-1607968565043-36af90dde238?w=300",
+    imagem: "/img/sacolaplastica-material.jpg",
     resumo: "Plástico filme reciclável em pontos específicos",
     confuso: false
   },
@@ -83,7 +83,7 @@ const materiais = [
     nome: "Eletrônicos",
     categoria: "Metal",
     reciclavel: true,
-    imagem: "https://images.unsplash.com/photo-1550009158-9ebf69173e03?w=300",
+    imagem: "/img/eletronico-material.jpg",
     resumo: "Requer descarte em pontos especializados",
     confuso: false
   },
@@ -92,7 +92,7 @@ const materiais = [
     nome: "Isopor",
     categoria: "Rejeito",
     reciclavel: false,
-    imagem: "https://images.unsplash.com/photo-1572981781188-7e3d86c5de2a?w=300",
+    imagem: "/img/isopor-material.jpg",
     resumo: "Difícil reciclagem, baixa aceitação",
     confuso: true
   },
